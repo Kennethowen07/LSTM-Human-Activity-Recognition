@@ -44,19 +44,19 @@ The dataset is already split by volunteer, 21 people for training and 9 differen
 
 The classes are fairly balanced, the smallest class still has about 70% of the samples of the biggest one so no resampling is needed.
 
-![Class distribution](https://github.com/user-attachments/assets/56587272-300f-4fce-8f71-afd32fb0ca84)
+![Class distribution](images/class_distribution.png)
 
 The walking activities move in a repeating rhythm while sitting, standing, and laying are almost flat.
 
-![Signal examples](https://github.com/user-attachments/assets/9fef7e53-1d52-4b9d-b2ae-275ca9609b25)
+![Signal examples](images/signal_examples.png)
 
 The movement inside each window confirms this for all samples. The median movement of the walking activities is between 0.12 and 0.21 g, while the three static activities are around 0.005 g, more than 20 times smaller.
 
-![Movement per activity](https://github.com/user-attachments/assets/c7cd4098-11e6-48d9-8e89-b864b766d5de)
+![Movement per activity](images/movement_per_activity.png)
 
 The static activities barely move so the body acceleration alone cannot separate them. The total acceleration includes gravity which shows how the phone is tilted. Laying is easy to spot because the phone turns sideways and gravity moves away from the x axis. Sitting and standing only differ by a small tilt on the y axis and still overlap so this pair was expected to be the hardest for the model before training.
 
-![Gravity for static activities](https://github.com/user-attachments/assets/f39116fb-1559-4f7a-9c7f-f17105b00110)
+![Gravity for static activities](images/gravity_static_activities.png)
 
 ## 4. Performance Analysis
 
@@ -66,7 +66,7 @@ The model was trained for up to 60 epochs with early stopping on the validation 
 
 Training stopped at epoch 16 and the weights from epoch 6 were restored, with 92.7% validation accuracy. Training accuracy kept going up to about 96% while validation stayed around 92% so the model does not overfit badly. The validation curve is bumpy because it only has 4 people, for example at epoch 8 the validation accuracy dropped to 76.5% before going back up.
 
-![Training curves](https://github.com/user-attachments/assets/0aed9677-dc6c-4cc4-822b-3c41c092c1e0)
+![Training curves](images/training_curves.png)
 
 ### Test result
 
@@ -86,7 +86,7 @@ Laying is almost perfect because it has a clearly different tilt. The three walk
 
 ### Error analysis
 
-![Confusion matrix](https://github.com/user-attachments/assets/f2ac5fe2-687d-4ea4-b543-a430ffd66872)
+![Confusion matrix](images/confusion_matrix.png)
 
 The model made 264 wrong predictions out of 2,947. Sitting and standing are mixed up 162 times, 74 sitting windows were predicted as standing and 88 standing windows were predicted as sitting. Together this is about 61% of all mistakes. This matches the data exploration, both activities barely move and the phone at the waist only tilts a little between them. The second biggest mistake is walking upstairs predicted as walking downstairs, 37 times. This is probably because both have a similar step rhythm and the main difference is how hard each step lands.
 
@@ -97,6 +97,13 @@ The LSTM is reliable for telling moving from not moving and for detecting laying
 ## 5. Coding
 
 The full code is in [LSTM_Human_Activity_Recognition.ipynb](LSTM_Human_Activity_Recognition.ipynb). It runs in Google Colab without any setup, the dataset is downloaded inside the notebook. One full run takes about 5 minutes on a CPU runtime.
+
+```
+.
+├── LSTM_Human_Activity_Recognition.ipynb
+├── README.md
+└── images/
+```
 
 The main libraries are TensorFlow (Keras), NumPy, pandas, scikit-learn, Matplotlib, and seaborn.
 
